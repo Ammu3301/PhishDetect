@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Harmonized with attached red-hook vs electric-blue-shield phishing image */
+  --color-obsidian-950: #070b12;
+  --color-obsidian-900: #0c121e;
+  --color-obsidian-850: #111a2b;
+  --color-obsidian-800: #17233a;
+  --color-shield-blue: #2563eb;
+  --color-electric-blue: #3b82f6;
+  --color-sky-accent: #60a5fa;
+  --color-ice: #cbd5e1;
+  --color-safe: #16a34a;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #070b12;
+    color: #f8fafc;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #070b12;
+    color: #f8fafc;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Outfit", system-ui, -apple-system, sans-serif;
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Harmonized glass surface tuned to obsidian navy, electric blue, and subtle red phishing contrast */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(16, 24, 41, 0.88) 0%, rgba(9, 14, 24, 0.94) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-panel-hover {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.48);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+
+/* Crisp black-shadowed button system requested by user */
+.btn-black-shadow {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.82), 0 2px 6px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-black-shadow:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.94), 0 4px 10px rgba(0, 0, 0, 0.76),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.btn-black-shadow:active:not(:disabled) {
+  transform: translateY(0px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.86), inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtle dark slate grid texture */
+.cyber-grid {
+  background-image: linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 68, 68, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-panel-hover:hover,
+  .btn-black-shadow:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070b12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d2e4a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2e4873;
+}
+
+/* Crisp printable PDF report styling (avoids window.open popups) */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  header,
+  footer,
+  marquee,
+  .no-print {
+    display: none !important;
+  }
+
+  .printable-report {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .printable-report * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .printable-report .print-muted {
+    color: #475569 !important;
+  }
+
+  .printable-report .print-surface {
+    background: #f8fafc !important;
+  }
+}

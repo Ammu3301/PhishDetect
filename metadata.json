@@ -1,0 +1,6 @@
+{
+  "name": "PhishDetect",
+  "description": "AI-Based Phishing URL Detection System with Machine Learning feature analysis, secure PIN authentication, live analytics dashboard, and scan history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
